@@ -1,13 +1,15 @@
 package io.github.cauapincellicacchero.b3pricealert.domain;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface AlertRepository {
 
-    void saveAlert(PriceAlert alert);
-    void findByChatId(UUID chatId);
-    void findAssets();
-    void findById();
-    void removeByChatId(UUID alertId, UUID chatId);
+    PriceAlert saveAlert(PriceAlert alert);
+    List<PriceAlert> findByChatId(UUID chatId);
+    List<PriceAlert> findAssets();
+    Optional<PriceAlert> findById(UUID id);
+    void remove(UUID alertId, UUID chatId);
 
 }

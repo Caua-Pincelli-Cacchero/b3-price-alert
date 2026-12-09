@@ -36,4 +36,13 @@ public class PriceAlertMapper {
 
         return entity;
     }
+
+    public void applyStateTo(PriceAlert alert, PriceAlertEntity entity) {
+        entity.setTargetPrice(alert.getTargetPrice());
+        entity.setStatus(alert.getStatus());
+        entity.setLastPrice(alert.getLastPrice());
+        entity.setTriggeredAt(alert.getTriggeredAt());
+        entity.setNotifiedAt(alert.getNotifiedAt());
+
+    }
 }
